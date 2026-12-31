@@ -25,7 +25,7 @@ def add_missing_uuids(input_file, output_file):
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
-        print("Usage: python add_uuids.py <input.json> <output.json>")
+        print("Usage: python uuids.py <input.json> <output.json>")
         sys.exit(1)
 
     input_file = Path(sys.argv[1])
