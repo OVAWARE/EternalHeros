@@ -9,32 +9,50 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
-      
+
     - name: Create JAR file
+      shell: bash
       run: |
-        # Get the repository name for the JAR filename
+        chmod +x scripts/build-jar.sh
         REPO_NAME=$(basename "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
-        JAR_NAME="${REPO_NAME}-${GITHUB_SHA:0:7}.jar"
-        
-        # Create the JAR file (JAR is just a ZIP file)
-        zip -r "${JAR_NAME}" . -x "*.git*" -x ".github/*" -x "*.pyc" -x "__pycache__/*"
-        
-        # Also create a version without the commit hash
-        zip -r "${REPO_NAME}.jar" . -x "*.git*" -x ".github/*" -x "*.pyc" -x "__pycache__/*"
-        
-        echo "JAR_NAME=${JAR_NAME}" >> $GITHUB_ENV
-        echo "REPO_NAME=${REPO_NAME}" >> $GITHUB_ENV
-        
+        SHORT_SHA="${GITHUB_SHA:0:7}"
+        ./scripts/build-jar.sh
+        echo "JAR_NAME=${REPO_NAME}-${SHORT_SHA}.jar" >> "$GITHUB_ENV"
+        echo "REPO_NAME=${REPO_NAME}" >> "$GITHUB_ENV"
+
     - name: Upload JAR artifact
       uses: actions/upload-artifact@v4
       with:
-        name: eternalheros-jar
+        name: eternalheros-jar-${{ matrix.os }}
         path: |
           *.jar
         retention-days: 30
 
+  docs-builder:
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+        cache: npm
+        cache-dependency-path: Docs-Builder/package-lock.json
+
+    - name: Install and build Palladium docs
+      working-directory: Docs-Builder
+      run: |
+        npm ci
+        npm run build

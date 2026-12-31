@@ -5539,6 +5539,1393 @@
     }
   },
   "creative_mode_tabs": {},
+  "dynamic_textures/variables": {
+    "palladium:ability_float_property": {
+      "id": "palladium:ability_float_property",
+      "name": "Ability Float-Property",
+      "description": "Returns the value of a float property of an ability (e.g. the 'value' of an animation timer). The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "power",
+          "type": "ResourceLocation",
+          "description": "ID of the power the ability is in.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "ability",
+          "type": "String",
+          "description": "Key of the ability that is being looked for.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "property",
+          "type": "String",
+          "description": "Name of the property you want the value from. It's 'value' for animation timer ablities.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "fallback",
+          "type": "Float",
+          "description": "If the property is not found, this value will be used instead.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Float",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Float",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Float",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Float",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Float",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Float",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Float",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:ability_float_property",
+        "power": "example:power_id",
+        "ability": "ability_key",
+        "property": "value",
+        "fallback": 0,
+        "add": 5.2,
+        "subtract": 3.1,
+        "multiply": 2.5,
+        "divide": 7.5,
+        "min": 5.5,
+        "max": 123.4,
+        "modulo": 5
+      }
+    },
+    "palladium:ability_id": {
+      "id": "palladium:ability_id",
+      "name": "Ability Id",
+      "description": "When used in an ability-context (e.g. ability icons, render layers, gui overlay, skin change), this can return the ID of the ability (not the type!)",
+      "settings": [],
+      "example": {
+        "type": "palladium:ability_id"
+      }
+    },
+    "palladium:ability_integer_property": {
+      "id": "palladium:ability_integer_property",
+      "name": "Ability Integer-Property",
+      "description": "Returns the value of an integer property of an ability (e.g. the 'value' of an animation timer). The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "power",
+          "type": "ResourceLocation",
+          "description": "ID of the power the ability is in.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "ability",
+          "type": "String",
+          "description": "Key of the ability that is being looked for.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "property",
+          "type": "String",
+          "description": "Name of the property you want the value from. It's 'value' for animation timer ablities.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "fallback",
+          "type": "Integer",
+          "description": "If the property is not found, this value will be used instead.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:ability_integer_property",
+        "power": "example:power_id",
+        "ability": "ability_key",
+        "property": "value",
+        "fallback": 0,
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:ability_ticks": {
+      "id": "palladium:ability_ticks",
+      "name": "Ability Ticks",
+      "description": "Returns the tick count of an ability being enabled. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "power",
+          "type": "ResourceLocation",
+          "description": "ID of the power the ability is in.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "ability",
+          "type": "String",
+          "description": "Key of the ability that is being looked for.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:ability_ticks",
+        "power": "example:power_id",
+        "ability": "ability_key",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:ability_wheel_displayed": {
+      "id": "palladium:ability_wheel_displayed",
+      "name": "Ability Wheel Displayed",
+      "description": "Returns a true/false value depending on whether the texture is currently used in an ability, which is shown in the center of an ability wheel.",
+      "settings": [
+        {
+          "name": "true_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be true, this value will be inserted into the texture path",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "false_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be false, this value will be inserted into the texture path",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "example": {
+        "type": "palladium:ability_wheel_displayed",
+        "true_value": "true",
+        "false_value": "false"
+      }
+    },
+    "palladium:ability_wheel_hovered": {
+      "id": "palladium:ability_wheel_hovered",
+      "name": "Ability Wheel Hovered",
+      "description": "Returns a true/false value depending on whether the texture is currently used in an ability, which is hovered over in an ability wheel.",
+      "settings": [
+        {
+          "name": "true_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be true, this value will be inserted into the texture path",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "false_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be false, this value will be inserted into the texture path",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "example": {
+        "type": "palladium:ability_wheel_hovered",
+        "true_value": "true",
+        "false_value": "false"
+      }
+    },
+    "palladium:ability_wheel_selection": {
+      "id": "palladium:ability_wheel_selection",
+      "name": "Ability Wheel Selection",
+      "description": "Returns the index of the currently selected ability in the ability wheel!",
+      "settings": [
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:ability_wheel_selection",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:accessory": {
+      "id": "palladium:accessory",
+      "name": "Accessory",
+      "description": "Returns the ID of the selected accessory in the specified slot.",
+      "settings": [
+        {
+          "name": "accessory_slot",
+          "type": "String",
+          "description": "The ID of the accessory slot to read from",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "fallback_value",
+          "type": "String",
+          "description": "If an accessory isn't chosen for the specified accessory slot, this value will be returned instead",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "split_value",
+          "type": "String",
+          "description": "If multiple accessories are selected, they'll be returned in a list in alphabetical order separated by this string",
+          "required": false,
+          "default": "_"
+        },
+        {
+          "name": "use_path",
+          "type": "Boolean",
+          "description": "Determines if the namespace or the path will be returned from the accessory ID. Example: the accessory ID is 'test:stone_hat'. If 'use_path' is set to true, you'll get 'stone_hat'. If it's set to false, you'll get 'test'.",
+          "required": false,
+          "default": "true"
+        }
+      ],
+      "example": {
+        "type": "palladium:accessory",
+        "accessory_slot": "palladium:head",
+        "fallback_value": "_not_set",
+        "split_value": "_",
+        "use_path": true
+      }
+    },
+    "palladium:animation_timer_ability": {
+      "id": "palladium:animation_timer_ability",
+      "name": "Animation Timer Ability",
+      "description": "Returns the timer of an animation timer ability. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "power",
+          "type": "ResourceLocation",
+          "description": "ID of the power the ability is in.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "ability",
+          "type": "String",
+          "description": "Key of the ability that is being looked for.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:animation_timer_ability",
+        "power": "example:power_id",
+        "ability": "ability_key",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:cape": {
+      "id": "palladium:cape",
+      "name": "Cape",
+      "description": "Returns the tilt of the player's cape.",
+      "settings": [
+        {
+          "name": "bobbing",
+          "type": "Boolean",
+          "description": "Determines of bobbing should be taken into account when doing the calculation",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "add",
+          "type": "Float",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Float",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Float",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Float",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Float",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Float",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Float",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:cape",
+        "bobbing": true,
+        "add": 5.2,
+        "subtract": 3.1,
+        "multiply": 2.5,
+        "divide": 7.5,
+        "min": 5.5,
+        "max": 123.4,
+        "modulo": 5
+      }
+    },
+    "palladium:condition": {
+      "id": "palladium:condition",
+      "name": "Condition",
+      "description": "Checks a list of conditions (or a single one) and returns a true/false value appropriately.",
+      "settings": [
+        {
+          "name": "conditions",
+          "type": "Condition[]",
+          "description": "Array of conditions that will be checked",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "true_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be true, this value will be inserted into the texture path",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "false_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be false, this value will be inserted into the texture path",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "example": {
+        "type": "palladium:condition",
+        "conditions": [
+          {
+            "type": "palladium:crouching"
+          }
+        ],
+        "true_value": "true",
+        "false_value": "false"
+      }
+    },
+    "palladium:crouching": {
+      "id": "palladium:crouching",
+      "name": "Crouching",
+      "description": "Returns a true/false value depending on whether the player is crouching.",
+      "settings": [
+        {
+          "name": "true_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be true, this value will be inserted into the texture path",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "false_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be false, this value will be inserted into the texture path",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "example": {
+        "type": "palladium:crouching",
+        "true_value": "true",
+        "false_value": "false"
+      }
+    },
+    "palladium:energy_bar": {
+      "id": "palladium:energy_bar",
+      "name": "Energy Bar",
+      "description": "Returns the value of an energy bar. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "power",
+          "type": "ResourceLocation",
+          "description": "ID of the power the energy bar is in.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "energy_bar",
+          "type": "String",
+          "description": "Name of the energy bar that is being looked for.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:energy_bar",
+        "power": "example:power_id",
+        "energy_bar": "energy_bar_name",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:entity_health": {
+      "id": "palladium:entity_health",
+      "name": "Entity Health",
+      "description": "Returns the health of the entity. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "add",
+          "type": "Float",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Float",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Float",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Float",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Float",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Float",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Float",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:entity_health",
+        "add": 5.2,
+        "subtract": 3.1,
+        "multiply": 2.5,
+        "divide": 7.5,
+        "min": 5.5,
+        "max": 123.4,
+        "modulo": 5
+      }
+    },
+    "palladium:entity_ticks": {
+      "id": "palladium:entity_ticks",
+      "name": "Entity Ticks",
+      "description": "Returns the tick count of the entity. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:entity_ticks",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:float_property": {
+      "id": "palladium:float_property",
+      "name": "Float Property",
+      "description": "Returns the value of a float property within the player. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "property",
+          "type": "String",
+          "description": "Name of the property you want the value from.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "fallback",
+          "type": "Float",
+          "description": "If the property is not found, this value will be used instead.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Float",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Float",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Float",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Float",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Float",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Float",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Float",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:float_property",
+        "property": "example_property",
+        "fallback": 0,
+        "add": 5.2,
+        "subtract": 3.1,
+        "multiply": 2.5,
+        "divide": 7.5,
+        "min": 5.5,
+        "max": 123.4,
+        "modulo": 5
+      }
+    },
+    "palladium:integer_property": {
+      "id": "palladium:integer_property",
+      "name": "Integer Property",
+      "description": "Returns the value of an integer property within the player. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "property",
+          "type": "String",
+          "description": "Name of the property you want the value from.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "fallback",
+          "type": "Integer",
+          "description": "If the property is not found, this value will be used instead.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:integer_property",
+        "property": "example_property",
+        "fallback": 0,
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:item_model_property": {
+      "id": "palladium:item_model_property",
+      "name": "Item Model Property",
+      "description": "When used in an item-context, this returns the value of the specified item model property, such as \"custom_model_data\" or \"damage\".",
+      "settings": [
+        {
+          "name": "model_property",
+          "type": "ResourceLocation",
+          "description": "ID of the item model property to get.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "fallback",
+          "type": "Float",
+          "description": "If the item model property is not found on the item, this value will be used instead.",
+          "required": false,
+          "default": "0.0"
+        },
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:item_model_property",
+        "model_property": "minecraft:damage",
+        "fallback": 0,
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:moon_phase": {
+      "id": "palladium:moon_phase",
+      "name": "Moon Phase",
+      "description": "Returns the current moon phase, an integer from 0 to 7. The math operations can be arranged in any order and are fully optional!",
+      "settings": [
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:moon_phase",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:objective_score": {
+      "id": "palladium:objective_score",
+      "name": "Objective Score",
+      "description": "Returns the value of a score of an entity in the scoreboard for the given objective. IF YOU USE THIS, MAKE A 'tracked_score.json' AND PUT THE OBJECTIVE NAME IN IT, MORE ON THE WIKI!",
+      "settings": [
+        {
+          "name": "objective",
+          "type": "String",
+          "description": "Name of the objective.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:objective_score",
+        "objective": "objective_name",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:openable_equipment_progress": {
+      "id": "palladium:openable_equipment_progress",
+      "name": "Openable Equipment Timer",
+      "description": "When used in an item-context where the item can be opened, this returns the current progress/timer of the opening process.",
+      "settings": [
+        {
+          "name": "add",
+          "type": "Integer",
+          "description": "This value will be added on top of the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "subtract",
+          "type": "Integer",
+          "description": "This value will be subtracted from the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "multiply",
+          "type": "Integer",
+          "description": "This value will be subtracted with the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "divide",
+          "type": "Integer",
+          "description": "This value will be divided to the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "min",
+          "type": "Integer",
+          "description": "Using this value will set a minimum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "max",
+          "type": "Integer",
+          "description": "Using this value will set a maximum limit for the returned value.",
+          "required": false,
+          "default": "/"
+        },
+        {
+          "name": "modulo",
+          "type": "Integer",
+          "description": "Using this value will apply a modulo operation to the returned value.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:openable_equipment_progress",
+        "add": 5,
+        "subtract": 3,
+        "multiply": 10,
+        "divide": 10,
+        "min": 1,
+        "max": 100,
+        "modulo": 5
+      }
+    },
+    "palladium:small_arms": {
+      "id": "palladium:small_arms",
+      "name": "Small Arms",
+      "description": "Returns a true/false value depending on whether the player has small arms.",
+      "settings": [
+        {
+          "name": "true_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be true, this value will be inserted into the texture path",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "false_value",
+          "type": "Boolean",
+          "description": "If the variable turns out to be false, this value will be inserted into the texture path",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "example": {
+        "type": "palladium:small_arms",
+        "true_value": "true",
+        "false_value": "false"
+      }
+    },
+    "palladium:string_property": {
+      "id": "palladium:string_property",
+      "name": "String Property",
+      "description": "Returns the value of a String property within the player.",
+      "settings": [
+        {
+          "name": "property",
+          "type": "String",
+          "description": "Name of the property you want the value from.",
+          "required": true,
+          "default": "/"
+        },
+        {
+          "name": "fallback",
+          "type": "String",
+          "description": "If the property is not found, this value will be used instead.",
+          "required": false,
+          "default": "/"
+        }
+      ],
+      "example": {
+        "type": "palladium:string_property",
+        "property": "example_property",
+        "fallback": ""
+      }
+    }
+  },
   "energy_beam_renderers": {
     "palladium:laser": {
       "id": "palladium:laser",

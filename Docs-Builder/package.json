@@ -1,0 +1,13 @@
+{
+  "name": "eternalheros-docs-builder",
+  "private": true,
+  "scripts": {
+    "build": "node build-docs.js documentation/palladium docs.json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}

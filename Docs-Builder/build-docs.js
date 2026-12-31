@@ -67,6 +67,19 @@ function parseFile(filePath) {
   return entries;
 }
 
+function collectHtmlFiles(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectHtmlFiles(fullPath));
+    } else if (entry.isFile() && entry.name.endsWith(".html")) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
 function main() {
   const [inputDir, outputFile] = process.argv.slice(2);
   if (!inputDir || !outputFile) {
@@ -75,11 +88,13 @@ function main() {
   }
 
   const categories = {};
-  const files = fs.readdirSync(inputDir).filter(f => f.endsWith(".html"));
+  const inputRoot = path.resolve(inputDir);
+  const files = collectHtmlFiles(inputRoot);
 
-  for (const file of files) {
-    const category = path.basename(file, ".html");
-    const entries = parseFile(path.join(inputDir, file));
+  for (const filePath of files) {
+    const rel = path.relative(inputRoot, filePath);
+    const category = rel.replace(/\.html$/i, "").split(path.sep).join("/");
+    const entries = parseFile(filePath);
     categories[category] = entries;
   }
 
